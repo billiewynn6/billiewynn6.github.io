@@ -1,42 +1,138 @@
+
 <!DOCTYPE html>
+<html>
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
-  body {
-    margin: 0px auto;
-    padding: 0 10px; 
-    background-image:url('backgroundforpaintings.png');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    padding: 20px;
+    background-image: url('backgroundforpaintings.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: white;
-  }
-  a {
+    max-width: 1000px;
+    font-family: Arial, sans-serif;
+}
+
+a {
     color: white;
-  }
-  h1{
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1 {
     color: black;
-  }
-  h2{
+}
+
+h2 {
     color: white;
-  }
-  ul {
+}
+
+ul {
     list-style-type: none;
     font-weight: bold;
-  }
-  h3{
+}
+
+h3 {
     font-weight: normal;
-  }
-  article{
+}
+
+.back {
+    margin: 10px 0 25px 10px;
+}
+
+.back a {
     background-color: black;
-    margin: 10px; 
-    padding: 10px; 
+    padding: 8px 14px;
+    border-radius: 4px;
+}
+
+article {
+    background-color: black;
+    margin: 10px auto;
+    padding: 25px;
     border-radius: 5px;
-    width: 900px;
-  }
+    width: 100%;
+    max-width: 900px;
+}
+
+article p {
+    margin: 0;
+    border-bottom: 1px solid #444;
+}
+
+article p:last-child {
+    border-bottom: none;
+}
+
+article a {
+    display: block;
+    padding: 18px 10px;
+    font-size: 18px;
+}
+
+/* Phone layout */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px;
+        background-attachment: scroll;
+    }
+
+    .back {
+        margin: 10px 0 20px 5px;
+    }
+
+    article {
+        margin: 0 auto;
+        padding: 15px;
+        width: 100%;
+    }
+
+    article a {
+        font-size: 16px;
+        padding: 20px 8px;
+        line-height: 1.4;
+    }
+
+}
+
 </style>
+
+</head>
+
 <body>
-  <p><a href="index.html">back</a></p>
-  <article>
-<p><a href="RISDpaint.html">RISD painting 2022-2025 (undergrad work)</a></p>
-<p><a href="hofschluensee.html">Hof Schluensee Residency Work July 2025 </a></p>
-<p><a href="paintings2026.html">2026 </a></p>
-<p><a href="virreina2026.html">Virreina 2026 </a></p>
-<p><a href="cabin2026.html">Cabin 2026 </a></p>
-  </article>
+
+<p class="back"><a href="index.html">back</a></p>
+
+<article>
+
+<p><a href="RISDpaint.html">RISD painting 2022–2025 (undergrad work)</a></p>
+
+<p><a href="hofschluensee.html">Hof Schluensee Residency Work July 2025</a></p>
+
+<p><a href="paintings2026.html">2026</a></p>
+
+<p><a href="virreina2026.html">Virreina 2026</a></p>
+
+<p><a href="cabin2026.html">Cabin 2026</a></p>
+
+</article>
+
 </body>
+</html>
