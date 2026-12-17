@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 
@@ -64,6 +65,7 @@ article {
     width: 100%;
     height: auto;
     display: block;
+    cursor: zoom-in;
 }
 
 .back-button {
@@ -92,6 +94,32 @@ article {
     top: 180px;
     z-index: 3;
     color: black;
+}
+
+/* Enlarged image overlay */
+.image-overlay {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.image-overlay img {
+    max-width: 90%;
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-out;
 }
 
 @media (max-width: 700px) {
@@ -129,7 +157,7 @@ article {
 
 </head>
 
-<body>
+<body id="top">
 
 <a href="paintings.html" class="back-button">back</a>
 
@@ -278,11 +306,37 @@ Waitress waiting for cowboy <br>
 9 x 12 inches<br>
 Oil paint on linen<br>
 2026</p>
-  
 
 </div>
 
 </article>
+
+<!-- Enlarged image overlay -->
+<div class="image-overlay" id="imageOverlay" onclick="closeImage()">
+    <img id="enlargedImage" alt="Enlarged painting">
+</div>
+
+<script>
+
+document.querySelectorAll('.image-container img').forEach(img => {
+    img.addEventListener('click', function() {
+        document.getElementById('enlargedImage').src = this.src;
+        document.getElementById('imageOverlay').style.display = 'flex';
+    });
+});
+
+function closeImage() {
+    document.getElementById('imageOverlay').style.display = 'none';
+}
+
+// Close enlarged image with Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeImage();
+    }
+});
+
+</script>
 
 </body>
 </html>
